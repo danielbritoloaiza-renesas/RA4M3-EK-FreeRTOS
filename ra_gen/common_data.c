@@ -11,10 +11,10 @@ const icu_extended_cfg_t g_external_irq10_ext_cfg =
 const external_irq_cfg_t g_external_irq10_cfg =
 {
     .channel             = 10,
-    .trigger             = EXTERNAL_IRQ_TRIG_RISING,
+    .trigger             = EXTERNAL_IRQ_TRIG_FALLING,
     .filter_enable       = false,
     .clock_source_div            = EXTERNAL_IRQ_CLOCK_SOURCE_DIV_64,
-    .p_callback          = NULL,
+    .p_callback          = button_external_irq_callback,
     /** If NULL then do not add & */
 #if defined(NULL)
     .p_context           = NULL,

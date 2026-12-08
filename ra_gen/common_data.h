@@ -15,8 +15,8 @@ extern const external_irq_instance_t g_external_irq10;
 extern icu_instance_ctrl_t g_external_irq10_ctrl;
 extern const external_irq_cfg_t g_external_irq10_cfg;
 
-#ifndef NULL
-void NULL(external_irq_callback_args_t * p_args);
+#ifndef button_external_irq_callback
+void button_external_irq_callback(external_irq_callback_args_t * p_args);
 #endif
 #define IOPORT_CFG_NAME g_bsp_pin_cfg
 #define IOPORT_CFG_OPEN R_IOPORT_Open
