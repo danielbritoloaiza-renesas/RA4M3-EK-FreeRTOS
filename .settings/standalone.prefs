@@ -1,4 +1,4 @@
-#Mon Nov 09 18:33:04 CST 2026
+#Tue Dec 08 12:11:25 MST 2026
 com.renesas.cdt.ddsc.content/com.renesas.cdt.ddsc.content.defaultlinkerscript=script/fsp.lld
 com.renesas.cdt.ddsc.contentgen.options/options/suppresswarningspaths=ra/arm,ra/aws
 com.renesas.cdt.ddsc.contentgen.options/options/toolchainversion=21.1.1
@@ -20,6 +20,8 @@ com.renesas.cdt.ddsc.packs.componentfiles/Renesas\#\#BSP\#\#ra4m3\#\#linker\#\#\
 com.renesas.cdt.ddsc.packs.componentfiles/Renesas\#\#BSP\#\#ra4m3\#\#linker\#\#\#\#6.6.0/libraries=
 com.renesas.cdt.ddsc.packs.componentfiles/Renesas\#\#Common\#\#all\#\#fsp_common\#\#\#\#6.6.0/all=3598896936,ra/fsp/inc/fsp_version.h|1163604195,ra/fsp/inc/api/fsp_common_api.h|1630225429,ra/fsp/inc/api/r_ioport_api.h|2226066273,ra/fsp/inc/api/bsp_api.h|3203221909,ra/fsp/src/bsp/cmsis/Device/RENESAS/Include/renesas.h|2943522861,ra/fsp/src/bsp/cmsis/Device/RENESAS/Include/system.h
 com.renesas.cdt.ddsc.packs.componentfiles/Renesas\#\#Common\#\#all\#\#fsp_common\#\#\#\#6.6.0/libraries=
+com.renesas.cdt.ddsc.packs.componentfiles/Renesas\#\#HAL\ Drivers\#\#all\#\#r_icu\#\#\#\#6.6.0/all=340285871,ra/fsp/inc/api/r_external_irq_api.h|1926016690,ra/fsp/inc/instances/r_icu.h|2882648082,ra/fsp/src/r_icu/r_icu.c
+com.renesas.cdt.ddsc.packs.componentfiles/Renesas\#\#HAL\ Drivers\#\#all\#\#r_icu\#\#\#\#6.6.0/libraries=
 com.renesas.cdt.ddsc.packs.componentfiles/Renesas\#\#HAL\ Drivers\#\#all\#\#r_ioport\#\#\#\#6.6.0/all=1630225429,ra/fsp/inc/api/r_ioport_api.h|1676708329,ra/fsp/inc/instances/r_ioport.h|557850714,ra/fsp/src/r_ioport/r_ioport.c
 com.renesas.cdt.ddsc.packs.componentfiles/Renesas\#\#HAL\ Drivers\#\#all\#\#r_ioport\#\#\#\#6.6.0/libraries=
 com.renesas.cdt.ddsc.packs.componentfiles/Renesas\#\#Middleware\#\#all\#\#rm_freertos_port\#\#\#\#6.6.0/all=1041992296,ra/fsp/src/rm_freertos_port/port.c|4290761558,ra/fsp/src/rm_freertos_port/portmacro.h

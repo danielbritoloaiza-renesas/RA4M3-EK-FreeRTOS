@@ -1,57 +1,54 @@
 #include "button1_thread0.h"
 #include "button_event_semaphore.h"
+#include "hal_data.h"
 
-                /* Button Thread entry function */
-                /* pvParameters contains TaskHandle_t */
-                void button1_thread0_entry(void * pvParameters)
-                {
-                    FSP_PARAMETER_NOT_USED(pvParameters);
+volatile uint32_t g_button_event_count;
+static SemaphoreHandle_t g_button_semaphore_from_irq;
 
-                    SemaphoreHandle_t event_semaphore = button_event_semaphore_get();
-                    if (NULL == event_semaphore)
-                    {
-                        BSP_CFG_HANDLE_UNRECOVERABLE_ERROR(0);
-                    }
+void button_external_irq_callback(external_irq_callback_args_t *p_args)
+{
+    FSP_PARAMETER_NOT_USED(p_args);
 
-                    bsp_io_level_t level;
-                    BaseType_t was_pressed = pdFALSE;
+    BaseType_t higher_priority_task_woken = pdFALSE;
 
-                    while (1)
-                    {
-                        fsp_err_t err = g_ioport.p_api->pinRead(g_ioport.p_ctrl, SW1, &level);
-                        if (FSP_SUCCESS != err)
-                        {
-                            BSP_CFG_HANDLE_UNRECOVERABLE_ERROR(0);
-                        }
+    if (pdFALSE == xSemaphoreGiveFromISR(g_button_semaphore_from_irq,
+                                         &higher_priority_task_woken))
+    {
+        g_button_semaphore_give_fail_count++;
+    }
 
-                        BaseType_t is_pressed = (BSP_IO_LEVEL_LOW == level) ? pdTRUE : pdFALSE;
+    portYIELD_FROM_ISR(higher_priority_task_woken);
+}
 
-                        if (is_pressed != was_pressed)
-                        {
-                            vTaskDelay(pdMS_TO_TICKS(30));
+/* Button Thread entry function */
+void button1_thread0_entry(void * pvParameters)
+{
+    FSP_PARAMETER_NOT_USED(pvParameters);
 
-                            err = g_ioport.p_api->pinRead(g_ioport.p_ctrl, SW1, &level);
-                            if (FSP_SUCCESS != err)
-                            {
-                                BSP_CFG_HANDLE_UNRECOVERABLE_ERROR(0);
-                            }
+    g_button_semaphore_from_irq = button_event_semaphore_get();
+    if (NULL == g_button_semaphore_from_irq)
+    {
+        BSP_CFG_HANDLE_UNRECOVERABLE_ERROR(0);
+    }
 
-                            is_pressed = (BSP_IO_LEVEL_LOW == level) ? pdTRUE : pdFALSE;
+    fsp_err_t err = g_external_irq10.p_api->open(g_external_irq10.p_ctrl,
+                                                 g_external_irq10.p_cfg);
+    if (FSP_SUCCESS != err)
+    {
+        BSP_CFG_HANDLE_UNRECOVERABLE_ERROR(0);
+    }
 
-                            if (is_pressed != was_pressed)
-                            {
-                                was_pressed = is_pressed;
+    err = g_external_irq10.p_api->enable(g_external_irq10.p_ctrl);
+    if (FSP_SUCCESS != err)
+    {
+        BSP_CFG_HANDLE_UNRECOVERABLE_ERROR(0);
+    }
 
-                                if (pdTRUE == is_pressed)
-                                {
-                                    if (pdFALSE == xSemaphoreGive(event_semaphore))
-                                    {
-                                        g_button_semaphore_give_fail_count++;
-                                    }
-                                }
-                            }
-                        }
-
-                        vTaskDelay(pdMS_TO_TICKS(10));
-                    }
-                }
+    while (1)
+    {
+        if (pdTRUE == xSemaphoreTake(g_button_semaphore_from_irq, portMAX_DELAY))
+        {
+            g_button_event_count++;
+        }
+    }
+}
